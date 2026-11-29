@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 
     <head>
         <meta charset="UTF-8">
+        <meta name="viewport"content="width=device-width, initial-scale=1.0">
         <title>Meu editar</title>
         <link rel="icon" type="image/png" href="/logo.png">
         <link rel="stylesheet" href="/style.css"
@@ -11,21 +12,25 @@
     <body>
         <header>   
             <img class="logo src="/logo.png" alt="Logo Desconecta+">
+            <h1>Desconecta+ - Editar Registro</h1>
+            <p>Atualize seus Dados</p>
         </header>
-        <h2>Desconect+ - Editar Registro</h2>
+        <div class="container estreito"></div>
         <% crud.forEach(function(details) { %>
             <form action="/edit/<%= details._id %>" method="POST">
                 <input type="text" value="<%= details.nomeCompleto %>" name="nomeCompleto">
                 <input type="text" value="<%= details.cpf %>" name="cpf">
+                <input type="text" value="<%= details.escola %>" name="escola">
+                <input type="text" value="<%= details.serieTurma %>" name="serieTurma">
                 <input type="text" value="<%= details.telefone %>" name="telefone">
                 <input type="email" value="<%= details.email %>" name="email">
-                <br/>
-                <button>
-                    <a href="/show">Todos</a>
-                </button>
-                <button type="submit">Editar</button>
+                <div class="acoes-form">
+                    <button>
+                    <a href="/show" class="btn secundario">Voltar</a>
+                    </button>
+                    <button type="submit">Editar</button>
+                </div>                           
             </form>
         <% }) %>
     </body>
-
 </html>

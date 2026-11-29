@@ -19,6 +19,8 @@ api.post('/show', async (req, res)=>{
     await collection.insertOne({
         nomeCompleto: req.body.nomeCompleto,
         cpf: req.body.cpf,
+        escola: req.body.escola,
+        serieTurma: req.body.serieTurma,
         telefone: req.body.telefone,
         email: req.body.email
     })
@@ -38,6 +40,8 @@ api.post('/edit/:id', async (req, res) =>{ //function do servidor
             $set:{
                 nomeCompleto: req.body.nomeCompleto,
                 cpf: req.body.cpf,
+                escola: req.body.escola,
+                serieTurma: req.body.serieTurma,
                 telefone: req.body.telefone,
                 email: req.body.email
             }

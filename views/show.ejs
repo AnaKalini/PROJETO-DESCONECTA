@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>+Desconecta</title>
+    <title>Desconecta+</title>
     <link rel="icon" type="image/png" href="/logo.png">
     <link rel="stylesheet" href="/style.css">
 </head>
@@ -11,7 +11,7 @@
 <body>
      <header>   
             <img class="logo src="/logo.png" alt="Logo Desconecta+">
-            <h1>Desconecta+ - Cadastro</h1>
+            <h1>Desconecta+ Cadastro</h1>
             <p> node.JS + express + EJS + MongoDB</p>
         </header>
         <div class="container"></div>
@@ -21,6 +21,8 @@
             <tr>
                 <td>Nome Completo</td>
                 <td>CPF</td>
+                <td>Escola</td>
+                <td>Serie/turma</td>
                 <td>Telefone</td>
                 <td>E-mail</td>
                 <td>Ação</td>
@@ -31,6 +33,8 @@
                 <tr>
                     <td><%= details.nomeCompleto %></td>
                     <td><%= details.cpf %></td>
+                    <td><%= details.escola %></td>
+                    <td><%= details.serieTurma%></td>
                     <td><%= details.telefone %></td>
                     <td><%= details.email %></td>
                     <td>
@@ -42,7 +46,7 @@
         </tbody>
     </table>
     <br>
-    <button><a href="/index" class="btn">Novo</a></button>
+    <button><a href="/index" class="btn">Novo Cadastro</a></button>
 </div>
 </body>
 
