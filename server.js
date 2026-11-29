@@ -9,8 +9,9 @@ let collection
 
 api.set('view engine', 'ejs')
 api.use(express.urlencoded({extended:true}))
+api.use(express.static('public'))
 //renderizar
-api.get('/index',(req, res)=>{
+api.get('/', (req, res) => {
     res.render('index.ejs')
 })
 
