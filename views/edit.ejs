@@ -1,36 +1,62 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport"content="width=device-width, initial-scale=1.0">
-        <title>Meu editar</title>
-        <link rel="icon" type="image/png" href="/logo.png">
-        <link rel="stylesheet" href="/style.css"
-    </head>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu editar</title>
+    <link rel="icon" type="image/png" href="/logo.png">
+    <link rel="stylesheet" href="/style.css">
+</head>
 
-    <body>
-        <header>   
-            <img class="logo src="/logo.png" alt="Logo Desconecta+">
-            <h1>Desconecta+ - Editar Registro</h1>
-            <p>Atualize seus Dados</p>
-        </header>
-        <div class="container estreito"></div>
-        <% crud.forEach(function(details) { %>
-            <form action="/edit/<%= details._id %>" method="POST">
-                <input type="text" value="<%= details.nomeCompleto %>" name="nomeCompleto">
-                <input type="text" value="<%= details.cpf %>" name="cpf">
-                <input type="text" value="<%= details.escola %>" name="escola">
-                <input type="text" value="<%= details.serieTurma %>" name="serieTurma">
-                <input type="text" value="<%= details.telefone %>" name="telefone">
-                <input type="email" value="<%= details.email %>" name="email">
-                <div class="acoes-form">
-                    <button>
-                    <a href="/show" class="btn secundario">Voltar</a>
-                    </button>
-                    <button type="submit">Editar</button>
-                </div>                           
-            </form>
-        <% }) %>
-    </body>
+<body>
+    <header>   
+        <h1>Desconecta+ Editar Registro</h1>
+        <p>Atualize seus Dados</p>
+        <img class="mascot" src="/mascote.png" alt="Mascote Desconecta+">
+    </header>    
+
+    <div class="container">
+        <div class="left-side"> <!--coluna esquerda da logo-->
+            <div class="logo-box">
+                <img class="logo" src="/logo.png" alt="Logo Desconecta+">   
+            </div>
+
+            <h2>Registros</h2>
+
+            <% crud.forEach(function(details) { %>
+                <form action="/edit/<%= details._id %>" method="POST">
+                    <table border="1">
+                        <thead>
+                            <tr>
+                                <th>Nome Completo</th>
+                                <th>CPF</th>
+                                <th>Escola</th>
+                                <th>Serie/turma</th>
+                                <th>Telefone</th>
+                                <th>E-mail</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><input type="text" value="<%= details.nomeCompleto %>" name="nomeCompleto"></td>
+                                <td><input type="text" value="<%= details.cpf %>" name="cpf"></td>
+                                <td><input type="text" value="<%= details.escola %>" name="escola"></td>
+                                <td><input type="text" value="<%= details.serieTurma %>" name="serieTurma"></td>
+                                <td><input type="text" value="<%= details.telefone %>" name="telefone"></td>
+                                <td><input type="email" value="<%= details.email %>" name="email"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="acoes-form">
+                        <button><a href="/show" class="btn secundario">Voltar</a></button>
+                        <button type="submit" class="btn">Editar</button>
+                    </div>                           
+                </form>
+            <% }) %>
+        </div>
+    </div>
+</body>
+
 </html>
