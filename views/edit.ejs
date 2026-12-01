@@ -4,59 +4,57 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meu editar</title>
+    <title>Desconecta+ Editar Registro</title>
     <link rel="icon" type="image/png" href="/logo.png">
     <link rel="stylesheet" href="/style.css">
 </head>
 
 <body>
-    <header>   
-        <h1>Desconecta+ Editar Registro</h1>
-        <p>Atualize seus Dados</p>
-        <img class="mascot" src="/mascote.png" alt="Mascote Desconecta+">
-    </header>    
-
-    <div class="container">
-        <div class="left-side"> <!--coluna esquerda da logo-->
-            <div class="logo-box">
-                <img class="logo" src="/logo.png" alt="Logo Desconecta+">   
-            </div>
-
-            <h2>Registros</h2>
-
-            <% crud.forEach(function(details) { %>
-                <form action="/edit/<%= details._id %>" method="POST">
-                    <table border="1">
-                        <thead>
-                            <tr>
-                                <th>Nome Completo</th>
-                                <th>CPF</th>
-                                <th>Escola</th>
-                                <th>Serie/turma</th>
-                                <th>Telefone</th>
-                                <th>E-mail</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><input type="text" value="<%= details.nomeCompleto %>" name="nomeCompleto"></td>
-                                <td><input type="text" value="<%= details.cpf %>" name="cpf"></td>
-                                <td><input type="text" value="<%= details.escola %>" name="escola"></td>
-                                <td><input type="text" value="<%= details.serieTurma %>" name="serieTurma"></td>
-                                <td><input type="text" value="<%= details.telefone %>" name="telefone"></td>
-                                <td><input type="email" value="<%= details.email %>" name="email"></td>
-                            </tr>
-                        </tbody>
-                    </table>
-
-                    <div class="acoes-form">
-                        <button><a href="/show" class="btn secundario">Voltar</a></button>
-                        <button type="submit" class="btn">Editar</button>
-                    </div>                           
-                </form>
-            <% }) %>
+    <!-- Apenas o card centralizado, sem mascote e sem slogan -->
+    <div class="right-side">
+        <div class="logo-box">
+            <img class="logo" src="/logo.png" alt="Logo Desconecta+">   
         </div>
+        <h1 class="welcome-title">Editar registro</h1>
+
+        <% crud.forEach(function(details) { %>
+            <form class="register-card" action="/edit/<%= details._id %>" method="POST">
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label for="nomeCompleto">Nome Completo</label>
+                        <input type="text" id="nomeCompleto" name="nomeCompleto" value="<%= details.nomeCompleto %>" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="cpf">CPF</label>
+                        <input type="text" id="cpf" name="cpf" value="<%= details.cpf %>" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="escola">Escola</label>
+                        <input type="text" id="escola" name="escola" value="<%= details.escola %>" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="serieTurma">Série/Turma</label>
+                        <input type="text" id="serieTurma" name="serieTurma" value="<%= details.serieTurma %>" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="telefone">Telefone</label>
+                        <input type="text" id="telefone" name="telefone" value="<%= details.telefone %>" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="email">E-mail</label>
+                        <input type="email" id="email" name="email" value="<%= details.email %>" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit">Salvar Alterações</button>
+                <a href="/show" class="cancel-link">Voltar</a>
+            </form>
+        <% }) %>
     </div>
+
+    <footer class="rodape">
+        <p>Desconecta+ | FOCO . EQUILÍBRIO . CONQUISTA</p>
+    </footer>
 </body>
 
 </html>

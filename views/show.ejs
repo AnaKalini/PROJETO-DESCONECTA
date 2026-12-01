@@ -3,56 +3,63 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"content="width=device-width, initial-scale=1.0">
-    <title>Desconecta+</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desconecta+ - Registros</title>
     <link rel="icon" type="image/png" href="/logo.png">
     <link rel="stylesheet" href="/style.css">
 </head>
 
 <body>
-     <header>   
-        <h1>Desconecta+ Cadastro</h1>
-        <p> Lista dos Cadastros </p>
-        <img class="mascot" src="/mascote.png" alt="Mascote Desconecta+">
-    </header>
-        <div class="container">
-        <div class="left-side"> <!--coluna esquerda da logo-->
+    <div class="show-container">
+        <!-- Cabeçalho com Logo e Título -->
         <div class="logo-box">
-            <img class="logo" src="/logo.png" alt="Logo Desconecta+">   
+            <img class="logo" src="/logo.png" alt="Logo Desconecta+">
         </div>
-    <h2>Registros</h2>
-    <table border="1">
-        <thead>
-            <tr>
-                <td>Nome Completo</td>
-                <td>CPF</td>
-                <td>Escola</td>
-                <td>Serie/turma</td>
-                <td>Telefone</td>
-                <td>E-mail</td>
-                <td>Ação</td>
-            </tr>
-        </thead>
-        <tbody>
-            <% crud.forEach(function(details) { %>
-                <tr>
-                    <td><%= details.nomeCompleto %></td>
-                    <td><%= details.cpf %></td>
-                    <td><%= details.escola %></td>
-                    <td><%= details.serieTurma%></td>
-                    <td><%= details.telefone %></td>
-                    <td><%= details.email %></td>
-                    <td>
-                        <a href="/edit/<%= details._id %>">Editar</a> -
-                        <a href="/delete/<%= details._id %>">Deletar</a>
-                    </td>
-                </tr>
-            <% }) %>
-        </tbody>
-    </table>
-    <br>
-    <button><a href="/" class="btn"> Voltar</a></button>
+        <h1 class="welcome-title">Cadastrados</h1>
+
+        <!-- Card Branco com a Tabela -->
+        <div class="table-card">
+            <div class="table-responsive">
+                <table class="styled-table">
+                    <thead>
+                        <tr>
+                            <th>Nome Completo</th>
+                            <th>CPF</th>
+                            <th>Escola</th>
+                            <th>Série/Turma</th>
+                            <th>Telefone</th>
+                            <th>E-mail</th>
+                            <th>Ação</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% crud.forEach(function(details) { %>
+                            <tr>
+                                <td><%= details.nomeCompleto %></td>
+                                <td><%= details.cpf %></td>
+                                <td><%= details.escola %></td>
+                                <td><%= details.serieTurma %></td>
+                                <td><%= details.telefone %></td>
+                                <td><%= details.email %></td>
+                                <td class="action-links">
+                                    <a href="/edit/<%= details._id %>" class="btn-edit">Editar</a>
+                                    <a href="/delete/<%= details._id %>" class="btn-delete">Deletar</a>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="table-footer">
+                <a href="/" class="btn-submit btn-back">Novo Cadastro</a>
+            </div>
         </div>
+    </div>
+
+    <footer class="rodape">
+        <p>Desconecta+ | FOCO . EQUILÍBRIO . CONQUISTA</p>
+    </footer>
 </body>
 
 </html>
