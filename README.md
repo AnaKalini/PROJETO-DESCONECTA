@@ -99,6 +99,5 @@ PROJETO-DESCONECTA/
 * **Ana Kalini** — [GitHub](https://github.com)
 * **Carla Karine**
 * **Hugo Micael**
-* **Wilson Silva**<img width="1403" height="752" alt="TELA DE CADASTRO" src="https://github.com/user-attachments/assets/8b2463c7-ac61-4312-8352-844766049c28" />
-<img width="1403" height="752" alt="TELA DE CADASTRO" src="https://github.com/user-attachments/assets/8a7f4b01-ae44-4708-b63d-f6b9e986ce48" />
+* **Wilson Silva**
 
